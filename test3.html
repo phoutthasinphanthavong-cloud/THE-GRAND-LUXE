@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Grand Luangprabang Resort & Spa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        :root {
+            --gold: #c5a880;        /* ສີທອງຫຼູຫຼາ */
+            --gold-dark: #a08158;
+            --dark: #1c1c1c;        /* ສີພື້ນຫຼັງເຂັ້ມ */
+            --light: #fdfcf9;       /* ສີພື້ນຫຼັງນວນ */
+            --text-gray: #666666;
+            --card-bg: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth; /* ເຮັດໃຫ້ເວລາຄລິກເມນູແລ້ວມັນເລື່ອນແບບນິ້ມນວນ */
+        }
+
+        body {
+            font-family: 'Poppins', 'Noto Sans Lao', sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, .hotel-brand {
+            font-family: 'Playfair Display', 'Noto Sans Lao', serif;
+        }
+
+        /* NAVBAR */
+        header {
+            background-color: rgba(28, 28, 28, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(197, 168, 128, 0.2);
+        }
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .hotel-brand {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--gold);
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        .nav-menu a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 400;
+            transition: 0.3s;
+        }
+        .nav-menu a:hover {
+            color: var(--gold);
+        }
+
+        /* HERO BANNER */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)), url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&w=1200') no-repeat center center/cover;
+            height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding: 0 20px;
+        }
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--gold);
+        }
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            max-width: 600px;
+            font-weight: 300;
+        }
+        .btn-gold {
+            background-color: var(--gold);
+            color: var(--dark);
+            border: none;
+            padding: 12px 35px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 16px;
+            text-decoration: none;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .btn-gold:hover {
+            background-color: var(--gold-dark);
+            color: white;
+        }
+
+        /* SECTION GENERAL STYLE */
+        section {
+            padding: 80px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 50px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 2px;
+            background-color: var(--gold);
+        }
+
+        /* ABOUT SECTION */
+        .about-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        .about-text h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: var(--gold-dark);
+        }
+        .about-text p {
+            color: var(--text-gray);
+            margin-bottom: 20px;
+        }
+        .about-img {
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        /* ROOMS SECTION */
+        .rooms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+        .room-card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+            border: 1px solid #eee;
+        }
+        .room-img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+        }
+        .room-info {
+            padding: 25px;
+        }
+        .room-name {
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+        .room-amenities {
+            display: flex;
+            gap: 15px;
+            color: var(--text-gray);
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        .room-price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+        .room-price {
+            font-size: 15px;
+            color: var(--text-gray);
+        }
+        .room-price span {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        /* FACILITIES SECTION */
+        .fac-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            text-align: center;
+        }
+        .fac-card {
+            background-color: var(--card-bg);
+            padding: 40px 20px;
+            border-radius: 8px;
+            border: 1px solid #eee;
+        }
+        .fac-card i {
+            font-size: 40px;
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+        .fac-card h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+        .fac-card p {
+            font-size: 14px;
+            color: var(--text-gray);
+        }
+
+        /* CONTACT SECTION */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+        .contact-info h3 {
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            color: var(--text-gray);
+        }
+        .contact-item i {
+            font-size: 20px;
+            color: var(--gold);
+            width: 25px;
+        }
+        .map-box iframe {
+            width: 100%;
+            height: 300px;
+            border: none;
+            border-radius: 8px;
+        }
+
+        FOOTER {
+            background-color: var(--dark);
+            color: #888;
+            text-align: center;
+            padding: 30px;
+            font-size: 14px;
+            border-top: 1px solid rgba(197, 168, 128, 0.1);
+        }
+
+        /* RESPONSIVE ສຳລັບມືຖື */
+        @media (max-width: 768px) {
+            .navbar { flex-direction: column; gap: 15px; }
+            .about-container, .contact-container { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 32px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="navbar">
+            <a href="#" class="hotel-brand">THE GRAND LUXE</a>
+            <ul class="nav-menu">
+                <li><a href="#about">ກ່ຽວກັບເຮົາ</a></li>
+                <li><a href="#rooms">ຫ້ອງພັກ</a></li>
+                <li><a href="#facilities">ສິ່ງອຳນວຍຄວາມສະດວກ</a></li>
+                <li><a href="#contact">ຕິດຕໍ່ເຮົາ</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <section class="hero" id="home" style="max-width: 100%; padding: 0;">
+        <h1>ປະສົບການພັກຜ່ອນເໜືອລະດັບ</h1>
+        <p>ສຳຜັດກັບຄວາມຫຼູຫຼາ ແລະ ທຳມະຊາດທີ່ງົດງາມໃຈກາງເມືອງມໍລະດົກໂລກ ຫຼວງພະບາງ</p>
+        <a href="https://wa.me/2076431162?text=ສະບາຍດີ ຢາກສອບຖາມຫ້ອງພັກວ່າງ" target="_blank" class="btn-gold">
+            <i class="fa-brands fa-whatsapp"></i> ຕິດຕໍ່ຈອງຫ້ອງພັກ
+        </a>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title">ຍິນດີຕ້ອນຮັບສູ່ The Grand Luxe</h2>
+        <div class="about-container">
+            <div class="about-text">
+                <h3>ບ່ອນທີ່ຄວາມຫຼੂຫຼາ ມາພົບກັບ ວັດທະນະທຳ</h3>
+                <p>ໂຮງແຮມຂອງເຮົາຕັ້ງຢູ່ໃນຈຸດທີ່ວິວງາມທີ່ສຸດ, ຕົບແຕ່ງດ້ວຍສະຖາປັດຕະຍະກຳຮ່ວມສະໄໝ ທີ່ປະສົມປະສານກິ່ນອາຍຄວາມເປັນລາວຄລາສສິກ ແລະ ຄວາມທັນສະໄໝລະດັບສາກົນຢ່າງລົງຕົວ.</p>
+                <p>ພວກເຮົາພ້ອມແລ້ວທີ່ຈະມອບການບໍລິການອັນອົບອຸ່ນ ແລະ ຄວາມຊົງຈຳສຸດພິເສດ ໃຫ້ແກ່ການພັກຜ່ອນຂອງທ່ານ ແລະ ຄົນທີ່ທ່ານຮັກ.</p>
+            </div>
+            <div>
+                <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=600" class="about-img" alt="Hotel View">
+            </div>
+        </div>
+    </section>
+
+    <section id="rooms" style="background-color: #f4f2ed; max-width: 100%;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <h2 class="section-title">ຫ້ອງພັກ ແລະ ວິວສຸດພິເສດ</h2>
+            <div class="rooms-grid">
+                
+                <div class="room-card">
+                    <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?q=80&w=400" class="room-img" alt="Deluxe Room">
+                    <div class="room-info">
+                        <h3 class="room-name">Deluxe King Room</h3>
+                        <div class="room-amenities">
+                            <span><i class="fa-solid fa-bed"></i> 1 ຕຽງໃຫຍ່</span>
+                            <span><i class="fa-solid fa-mountain"></i> ວິວພູເຂົາ</span>
+                            <span><i class="fa-solid fa-wifi"></i> ຟຣີ Wifi</span>
+                        </div>
+                        <div class="room-price-row">
+                            <div class="room-price">ລາຄາ <span>450,000</span> ₭/ຄືນ</div>
+                            <a href="https://wa.me/2076431162?text=ສົນໃຈຈອງຫ້ອງ: Deluxe King Room" target="_blank" class="btn-gold" style="padding: 8px 15px; font-size: 14px;">ຈອງຫ້ອງນີ້</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="room-card">
+                    <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?q=80&w=400" class="room-img" alt="Executive Suite">
+                    <div class="room-info">
+                        <h3 class="room-name">Executive Pool Suite</h3>
+                        <div class="room-amenities">
+                            <span><i class="fa-solid fa-bed"></i> 1 ຕຽງໃຫຍ່</span>
+                            <span><i class="fa-solid fa-water"></i> ຕິດສະລອຍນ້ຳ</span>
+                            <span><i class="fa-solid fa-utensils"></i> ຟຣີອາຫານເຊົ້າ</span>
+                        </div>
+                        <div class="room-price-row">
+                            <div class="room-price">ລາຄາ <span>850,000</span> ₭/ຄືນ</div>
+                            <a href="https://wa.me/2076431162?text=ສົນໃຈຈອງຫ້ອງ: Executive Pool Suite" target="_blank" class="btn-gold" style="padding: 8px 15px; font-size: 14px;">ຈອງຫ້ອງນີ້</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="facilities">
+        <h2 class="section-title">ສິ່ງອຳນວຍຄວາມສະດວກ</h2>
+        <div class="fac-grid">
+            <div class="fac-card">
+                <i class="fa-solid fa-person-swimming"></i>
+                <h3>ສະລອຍນ້ຳກາງແຈ້ງ</h3>
+                <p>ຜ່ອນຄາຍກັບສະລອຍນ້ຳລະບົບບຳບັດອຸ່ນ ພ້ອມວິວທຳມະຊາດ 360 ອົງສາ</p>
+            </div>
+            <div class="fac-card">
+                <i class="fa-solid fa-spa"></i>
+                <h3>ສະປາ & ນວດແຜນບູຮານ</h3>
+                <p>ຟື້ນຟູຮ່າງກາຍ ແລະ ຈິດໃຈ ດ້ວຍຄອດສະປາລະດັບພຣີມ່ຽມ</p>
+            </div>
+            <div class="fac-card">
+                <i class="fa-solid fa-utensils"></i>
+                <h3>ຫ້ອງອາຫານນານາຊາດ</h3>
+                <p>ເສີບທັງອາຫານລາວພື້ນເມືອງ ແລະ ອາຫານຕາເວັນຕົກ ໂດຍເຊັບມືອາຊີບ</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" style="background-color: #faf9f5; border-top: 1px solid #eee;">
+        <h2 class="section-title">ຂໍ້ມູນຕິດຕໍ່ ແລະ ທີ່ຕັ້ງ</h2>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>The Grand Luangprabang Resort</h3>
+                <div class="contact-item">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <p>ບ້ານ ສີພູມ, ເມືອງ ແລະ ແຂວງຫຼວງພະບາງ, ປະເທດລາວ</p>
+                </div>
+                <div class="contact-item">
+                    <i class="fa-solid fa-phone"></i>
+                    <p>+856 20 76 431 162</p>
+                </div>
+                <div class="contact-item">
+                    <i class="fa-solid fa-envelope"></i>
+                    <p>contact@thegrandluxe.com</p>
+                </div>
+                <div style="margin-top: 30px;">
+                    <a href="https://wa.me/2076431162" target="_blank" class="btn-gold" style="background-color: #25D366; color: white;">
+                        <i class="fa-brands fa-whatsapp"></i> ແຊັດຜ່ານ WhatsApp
+                    </a>
+                </div>
+            </div>
+            <div class="map-box">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3744.123456789!2d102.123456789!3d19.891234567!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x312f2a3456789%3A0x123456789!2sLuang+Prabang!5e0!3m2!1sen!2sla!4v123456789" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 The Grand Luxe Hotel. All Rights Reserved. Designed for single property showcase.</p>
+    </footer>
+
+</body>
+</html>
